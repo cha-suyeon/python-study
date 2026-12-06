@@ -1,4 +1,4 @@
-WIP
+# WIP
 
 작성 날짜: 2026-12-06
 
@@ -18,7 +18,7 @@ WIP
 | `formatter.py` | `vertical`, `horizontal`. 목록을 세로 또는 가로 문자열로 바꾼다. |
 | `main.py` | `--start`, `--end`, `--layout`을 읽고 두 모듈을 이은 뒤 `print`한다. |
 
-`--start`와 `--end`를 생략하면 2단부터 9단까지로 구성도미. `--layout` 기본값은 `horizontal`임.
+`--start`와 `--end`를 생략하면 2단부터 9단까지로 구성됨. `--layout` 기본값은 `horizontal`임.
 
 ```bash
 python times_table/main.py --start 2 --end 3 --layout vertical
@@ -33,7 +33,10 @@ python -m pytest
 
 ## 파이썬 환경
 
-실행 코드는 표준 라이브러리만 쓴다. 테스트에만 `pytest`가 필요하고, 목록은 `requirements.txt`에 있다. 버전은 `environment.yml`의 `python=3.11`로 고정한다. 채널은 `conda-forge`다.
+- 실행 코드는 표준 라이브러리만 씀.
+- 테스트에만 `pytest`가 필요하고, 목록은 `requirements.txt`에 있음
+- 버전은 `environment.yml`의 `python=3.11`로 고정함.
+- 채널은 `conda-forge`임.
 
 ```bash
 conda env create -f environment.yml
@@ -42,7 +45,29 @@ conda activate python-study
 
 `conda activate`가 명령으로 안 잡히면 `conda init zsh`를 한 번 실행하고 터미널을 다시 연다.
 
-커밋 메시지는 `.gitmessage` 형식을 따른다. 제목은 `타입: 설명`이고, 타입은 `feat`, `fix`, `docs`, `test`, `refactor`, `chore` 중에서 고른다. 이 저장소에서 템플릿을 쓰려면 한 번만 설정한다.
+커밋 메시지는 `.gitmessage` 형식을 따른다.
+
+- 제목은 `타입: 설명`이고, 타입은 `feat`, `fix`, `docs`, `test`, `refactor`, `chore` 중에서 고른다.
+- 이 저장소에서 템플릿을 쓰려면 한 번만 설정한다.
+
+```
+# <타입>: <제목>
+#
+# 제목은 50자 안팎으로, 무엇을 했는지 명령형으로 쓴다.
+# 예: feat: 구구단 가로 배치를 추가한다
+#
+# 타입
+#   feat      새 기능
+#   fix       버그 수정
+#   docs      문서만 변경
+#   test      테스트 추가 또는 수정
+#   refactor  동작은 유지하고 구조만 변경
+#   chore     환경, 설정, 기타 정리
+#
+# 본문이 필요하면 제목 아래 한 줄을 비우고 적는다.
+# - 왜 바꿨는지
+# - 같이 확인할 점
+```
 
 ```bash
 git config commit.template .gitmessage
