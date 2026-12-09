@@ -12,7 +12,7 @@ def main():
     for word, count in result['counts'].items():
         print(f"{word}: {count}")
 
-    print("가장 많이 등장한 단어: {result['most_frequebt']}")
+    print(f"가장 많이 등장한 단어: {result['most_frequent']}")
 
 if __name__ == "__main__":
     main()
