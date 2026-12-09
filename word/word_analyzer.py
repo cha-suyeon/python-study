@@ -12,7 +12,6 @@ def counts_words(words):
 
     return word_counts
 
-
 def get_most_frequent_word(word_counts):
     """단어 빈도 딕셔너리에서 가장 많이 등장한 단어를 반환함"""
     most_frequent_word = ""
