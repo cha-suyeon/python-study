@@ -1,5 +1,6 @@
 from calculator import Calculator
 
+
 if __name__ == "__main__":
 	calc = Calculator()
 	result = 0
@@ -22,6 +23,7 @@ if __name__ == "__main__":
 			print("잘못된 메뉴입니다.")
 			continue
 	
+
 		try:
 			number1 = float(input("첫 번째 숫자: "))
 			number2 = float(input("두 번째 숫자: "))	
@@ -36,13 +38,11 @@ if __name__ == "__main__":
 				result = calc.div(number1, number2)
 
 		except ZeroDivisionError as e:
-			print("오류: 0으로 나눌 수 없습니다.")
-			continue	
-
+			print("오류: 0으로 나눌 수 없습니다.")	
 		except ValueError:
 			print("오류: 숫자만 입력해주세요.")
-
 		except Exception as e:
 			print(f"오류: 알 수 없는 오류가 발생했습니다: {e}")
 
-		print(f"결과: {int(result)} ")
+        else:
+		    print(f"결과: {result} ")
