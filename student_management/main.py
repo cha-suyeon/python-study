@@ -8,7 +8,7 @@ def main():
             Student("Park", 21, 60)
                 ]
     for s in students:
-        Student.show_info(s)
+        s.show_info()
 
 
 if __name__ == "__main__":
