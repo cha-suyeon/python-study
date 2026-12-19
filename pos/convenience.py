@@ -76,7 +76,7 @@ class Pos:
         """
         상품 번호로 판매 목록에서 삭제
         """
-        if productd_in in self.products:
+        if product_id in self.products:
             del self.products[product_id]
             print(f"{product_id}번의 상품이 삭제되었습니다.")
         else:
