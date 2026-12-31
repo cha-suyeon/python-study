@@ -1,9 +1,25 @@
+"""도서관에 필요한 클래스와 자료구조 정의."""
+
+
 class Book:
     def __init__(self, title, author, price):
         self.title = title
         self.author = author
         self.price = price
         self.available = True
+
+    def __str__(self):
+        return f"{self.title} / {self.price}원"
+
+    def __eq__(self, other):
+        if not isinstance(other, Book):
+            return NotImplemented
+        return self.title == other.title
+
+    def __lt__(self, other):
+        if not isinstance(other, Book):
+            return NotImplemented
+        return self.price < other.price
 
 
 class Member:
@@ -12,7 +28,8 @@ class Member:
             raise TypeError("List 객체를 넣어주세요")
 
         self.name = name
-        self.borrowed_books = borrowed_books
+        # 회원마다 독립적인 리스트를 갖도록 복사 (Book 객체 자체는 공유)
+        self.borrowed_books = borrowed_books.copy()
         self.borrow_limit = borrow_limit
 
     def get_limit(self):
@@ -26,42 +43,44 @@ class Member:
         # 회원의 대출 한도 확인
         if len(self.borrowed_books) >= self.get_limit():
             return False
-        
+
         # 중복 대출 확인
         if book in self.borrowed_books:
             return False
 
         # 대출 목록에 Book 객체 추가
         self.borrowed_books.append(book)
-        
+
         # 도서 상태 변경
         book.available = False
 
         return True
 
     def return_book(self, book):
-        if book in self.borrowed_books:
-            self.borrowed_books.remove(book)
-
-            book.available = True
-
-            return True
+        # 실제 빌린 Book 객체를 반납해야 함 (같은 제목의 복제 객체 방지)
+        for borrowed_book in self.borrowed_books:
+            if borrowed_book is book:
+                self.borrowed_books.remove(borrowed_book)
+                borrowed_book.available = True
+                return True
 
         return False
 
 
 class NormalMember(Member):
     def __init__(self, name, borrowed_books, borrow_limit=2):
-        self.name = name
-        self.borrowed_books = borrowed_books
-        self.borrow_limit = borrow_limit
+        super().__init__(name, borrowed_books, borrow_limit)
+
+    def get_limit(self):
+        return self.borrow_limit
 
 
 class VIPMember(Member):
     def __init__(self, name, borrowed_books, borrow_limit=5):
-        self.name = name
-        self.borrowed_books = borrowed_books
-        self.borrow_limit = borrow_limit
+        super().__init__(name, borrowed_books, borrow_limit)
+
+    def get_limit(self):
+        return self.borrow_limit
 
 
 class Stack:
@@ -74,13 +93,11 @@ class Stack:
     def pop(self):
         if not self.items:
             return None
-
         return self.items.pop()
 
     def peek(self):
         if not self.items:
             return None
-
         return self.items[-1]
 
     def is_empty(self):
@@ -90,104 +107,46 @@ class Stack:
         return len(self.items)
 
 
-if __name__ == "__main__":
+class Queue:
+    def __init__(self):
+        self.items = []
 
-    # ========================================
-    # TEST 1. 회원 대출 및 반납 테스트
-    # ========================================
+    def enqueue(self, item):
+        self.items.append(item)
 
-    print("===== TEST 1. 대출 및 반납 =====")
+    def dequeue(self):
+        if not self.items:
+            return None
+        return self.items.pop(0)
 
-    python_book = Book("Python", "Guido", 25000)
+    def peek(self):
+        if not self.items:
+            return None
+        return self.items[0]
 
-    alice = NormalMember("Alice", [])
-    bob = VIPMember("Bob", [])
+    def is_empty(self):
+        return not self.items
 
-    print("Alice 대출 한도:", alice.get_limit())
-    print("Bob 대출 한도:", bob.get_limit())
-
-    print("초기 상태:", python_book.available)
-    print("Alice 대출:", alice.borrow(python_book))
-    print("도서 상태:", python_book.available)
-    print("Bob 대출:", bob.borrow(python_book))
-    print("Bob 반납:", bob.return_book(python_book))
-    print("Alice 반납:", alice.return_book(python_book))
-    print("도서 상태:", python_book.available)
-    print("Bob 대출:", bob.borrow(python_book))
-
-    # ========================================
-    # TEST 2. Stack 기본 기능 테스트
-    # ========================================
-
-    print("\n===== TEST 2. Stack =====")
-
-    stack = Stack()
-
-    stack.push("A")
-    stack.push("B")
-    stack.push("C")
-
-    print("현재 Stack:", stack.items)
-    print("원소 개수:", len(stack))
-
-    print(stack.pop())       # C
-    print(stack.peek())      # B
-    print(stack.pop())       # B
-    print(stack.pop())       # A
-    print(stack.pop())       # None
-    print(stack.is_empty())  # True
-
-    # ========================================
-    # TEST 3. Stack을 활용한 대출 기록
-    # ========================================
-
-    print("\n===== TEST 3. 대출 기록 =====")
-
-    history = Stack()
-
-    # 테스트용 도서 및 회원 객체 새로 생성
-    python_book = Book("Python", "Guido", 25000)
-    linux_book = Book("Linux", "Linus", 30000)
-    cpp_book = Book("C++", "Bjarne", 35000)
-
-    alice = NormalMember("Alice", [])
-    bob = VIPMember("Bob", [])
-
-    # 대출에 성공한 경우에만 기록 저장
-    if alice.borrow(python_book):
-        history.push((alice, python_book))
-
-    if bob.borrow(linux_book):
-        history.push((bob, linux_book))
-
-    if alice.borrow(cpp_book):
-        history.push((alice, cpp_book))
-
-    print("전체 대출 기록:", len(history))
-
-    # 가장 최근 대출 기록 확인
-    member, book = history.peek()
-
-    print("최근 대출 회원:", member.name)
-    print("최근 대출 도서:", book.title)
-
-    # 전체 대출 기록 출력
-    for member, book in history.items:
-        print(member.name, "-", book.title)
+    def __len__(self):
+        return len(self.items)
 
 
-    # TEST 4. 최근 대출 취소
-    print("\n===== TEST 4. 대출 취소 =====")
+class RecentBooks:
+    def __init__(self):
+        self.items = []
 
-    print("취소 전 기록:", len(history))
-    print("취소 전 도서 상태:", cpp_book.available)
+    def access(self, book):
+        # 중복 제거 후 가장 최근 검색 도서를 맨 앞에 삽입
+        if book in self.items:
+            self.items.remove(book)
+        self.items.insert(0, book)
 
-    print("대출 취소:", cancel_last_loan(history))
+        # 최대 3권만 유지
+        if len(self.items) > 3:
+            self.items.pop()
 
-    print("취소 후 기록:", len(history))
-    print("취소 후 도서 상태:", cpp_book.available)
-
-    print("Alice의 대출 목록:",
-          [book.title for book in alice.borrowed_books])
-
-
+    def show(self):
+        if not self.items:
+            print("최근 열람 없음")
+            return
+        print("최근 열람:", ", ".join(book.title for book in self.items))
